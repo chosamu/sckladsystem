@@ -1,0 +1,25 @@
+/* Отключаем все возможные иконки, смайлы, псевдоэлементы */
+*::before,
+*::after {
+    content: none !important;
+    display: none !important;
+}
+
+a::before,
+a::after,
+button::before,
+button::after,
+input::before,
+input::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Убираем стандартные стили браузера для кнопок (откуда лезут иконки) */
+button,
+input[type="submit"],
+input[type="button"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}

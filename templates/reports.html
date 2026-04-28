@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёты</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 15px; }
+        .report-card { background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #667eea; }
+        .report-title { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        .report-value { font-size: 24px; color: #667eea; }
+        .btn { display: inline-block; background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Отчёты</h1>
+
+    <!-- Кнопка скачивания PDF -->
+    <a href="/reports/pdf" class="btn">Скачать отчёт (PDF)</a>
+
+    <div class="report-card">
+        <div class="report-title">Общая сумма заказов</div>
+        <div class="report-value">{{ total_orders }} руб.</div>
+    </div>
+    <div class="report-card">
+        <div class="report-title">Самый популярный товар</div>
+        <div class="report-value">{{ top_product }}</div>
+    </div>
+
+    <a href="/" class="back-link">На главную</a>
+</div>
+</body>
+</html>

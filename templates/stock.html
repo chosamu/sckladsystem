@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Склад</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #667eea; color: white; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; }
+        .edit-btn { background: #ff9800; padding: 5px 10px; text-decoration: none; color: white; border-radius: 5px; display: inline-block; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1> Склад</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in stock %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }} шт.</td>
+                <td>
+                    <a href="/stock/edit/{{ item.product_id }}" class="edit-btn"> Изменить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/" class="back-link">← На главную</a>
+</div>
+</body>
+</html>

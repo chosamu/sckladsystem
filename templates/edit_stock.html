@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить количество</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Изменить количество</h1>
+
+    <p><strong>Товар:</strong> {{ stock.name }}</p>
+    <p><strong>Текущее количество:</strong> {{ stock.quantity }} шт.</p>
+
+    <form action="/stock/edit/{{ stock.product_id }}" method="post">
+        <div class="form-group">
+            <label>Новое количество</label>
+            <input type="number" name="quantity" value="{{ stock.quantity }}" min="0" required>
+        </div>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <a href="/stock" class="back-link">Назад</a>
+</div>
+</body>
+</html>

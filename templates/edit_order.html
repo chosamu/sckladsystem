@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить заказ</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; }
+        select, input { padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #667eea; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Изменить заказ</h1>
+
+    <form action="/orders/edit/{{ order.id }}" method="post">
+        <div class="form-group">
+            <label>Товар</label>
+            <select name="product_id" required>
+                <option value="">-- Выберите товар --</option>
+                {% for product in products %}
+                <option value="{{ product.id }}" {% if product.id == order.product_id %}selected{% endif %}>
+                    {{ product.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Количество</label>
+            <input type="number" name="quantity" value="{{ order.quantity }}" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Статус</label>
+            <select name="status">
+                <option value="Оформлен" {% if order.status == "Оформлен" %}selected{% endif %}>Оформлен</option>
+                <option value="В обработке" {% if order.status == "В обработке" %}selected{% endif %}>В обработке</option>
+                <option value="Отправлен" {% if order.status == "Отправлен" %}selected{% endif %}>Отправлен</option>
+                <option value="Доставлен" {% if order.status == "Доставлен" %}selected{% endif %}>Доставлен</option>
+                <option value="Отменён" {% if order.status == "Отменён" %}selected{% endif %}>Отменён</option>
+            </select>
+        </div>
+
+        <button type="submit">Применить изменения</button>
+    </form>
+
+    <a href="/orders" class="back-link">Назад к заказам</a>
+</div>
+</body>
+</html>
